@@ -1,0 +1,9 @@
+# KULCOOK uses ONLY the Python standard library - zero pip packages required.
+# Recommended runtime: Python 3.11+
+# Run the site by running the server.py file.
+# Use your own GEMINI API KEY paste in the server.py
+#
+# Standard library modules used by server.py:
+# http.server, json, urllib.request, urllib.error, urllib.parse,
+# os, sys, re, time, threading, hmac, base64, mimetypes, signal,
+# socket, collections, errno, logging, random, pathlib

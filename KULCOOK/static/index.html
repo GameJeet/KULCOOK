@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KULCOOK — Cook Vibrantly From What You Have</title>
+    <meta
+      name="description"
+      content="Upload a photo of your ingredients or type what you have at home to detect items and generate vibrant, practical recipes with an interactive Cook Mode."
+    />
+    <meta property="og:title" content="KULCOOK — Cook Vibrantly From What You Have" />
+    <meta
+      property="og:description"
+      content="Snap your fridge or pantry, confirm ingredients, and get tailored recipes with Cook Mode, substitutions, and shopping lists."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#E85D04" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Three-Zone Top Bar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner container">
+        <a href="#top" class="brand" id="brand-link">KULCOOK</a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#pantry-studio" class="nav-link">Pantry</a>
+          <a href="#recipes-section" class="nav-link">Recipes</a>
+          <a href="#saved-section" class="nav-link" id="nav-saved-link">Saved</a>
+          <a href="#staples-panel" class="nav-link">Staples</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            title="Switch light or dark theme"
+          ></button>
+          <button type="button" class="btn btn-primary btn-sm" id="header-find-btn">
+            Find Recipes
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Editorial Hero -->
+      <section class="hero container" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Home kitchen companion</p>
+          <h1 class="hero-title">Cook something vibrant from what’s already here.</h1>
+          <p class="hero-subtitle">
+            Snap a quick photo of your fridge, counter, or leftovers—or type a few items—and get
+            practical, step-by-step meals tailored to your time and tastes.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" id="hero-upload-btn">
+              Upload ingredient photo
+            </button>
+            <a href="#ingredient-input" class="btn btn-ghost btn-lg" id="hero-type-btn">
+              Type ingredients
+            </a>
+          </div>
+          <p class="hero-meta">
+            <span>Photo detection</span>
+            <span aria-hidden="true">·</span>
+            <span>Tailored dietary filters</span>
+            <span aria-hidden="true">·</span>
+            <span>Interactive Cook Mode</span>
+          </p>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="/static/assets/hero-pantry.jpg"
+            alt="Fresh tomatoes, baby spinach, lemons, garlic, eggs, red lentils, and herbs arranged on a sunlit limestone counter"
+            referrerpolicy="no-referrer"
+            class="hero-img"
+            id="hero-img"
+          />
+          <figcaption class="hero-scrim">
+            From pantry photo to tonight’s dinner in under a minute.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Ingredient Input & Preferences Studio -->
+      <section class="studio container" id="pantry-studio" aria-labelledby="studio-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="studio-heading" class="section-title">Your Pantry</h2>
+            <p class="section-subtitle">
+              Add a photo or list what’s on hand. Edit anything before generating recipes.
+            </p>
+          </div>
+          <button type="button" class="btn btn-text" id="clear-ingredients-btn">
+            Clear list
+          </button>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Left Column: Photo Upload + Ingredient Builder -->
+          <div class="studio-main">
+            <!-- Photo Upload Card -->
+            <div class="surface-card upload-card">
+              <div class="card-head-row">
+                <h3 class="card-title">Snap or drop ingredients</h3>
+                <label class="toggle-inline" for="compress-toggle">
+                  <input type="checkbox" id="compress-toggle" checked />
+                  <span>Optimize photo</span>
+                </label>
+              </div>
+
+              <div
+                class="dropzone"
+                id="dropzone"
+                role="button"
+                tabindex="0"
+                aria-label="Upload ingredient photo by clicking or dragging a JPEG, PNG, or WebP image"
+              >
+                <input
+                  type="file"
+                  id="photo-input"
+                  class="sr-only"
+                  accept="image/jpeg,image/png,image/webp"
+                />
+                <input
+                  type="file"
+                  id="camera-input"
+                  class="sr-only"
+                  accept="image/jpeg,image/png,image/webp"
+                  capture="environment"
+                />
+
+                <div class="dropzone-empty" id="dropzone-empty">
+                  <div class="dropzone-icon" id="dropzone-icon" aria-hidden="true"></div>
+                  <p class="dropzone-title">Drop a kitchen photo here</p>
+                  <p class="dropzone-hint">JPEG, PNG, or WebP up to 6 MB. Processed in memory only.</p>
+                  <div class="dropzone-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="choose-photo-btn">
+                      Choose photo
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="take-photo-btn">
+                      Use camera
+                    </button>
+                  </div>
+                </div>
+
+                <div class="dropzone-preview hidden" id="dropzone-preview">
+                  <img id="preview-img" alt="Selected ingredient preview" class="preview-img" />
+                  <div class="preview-info">
+                    <p class="preview-meta" id="preview-meta">Ready to scan</p>
+                    <div class="preview-actions">
+                      <button type="button" class="btn btn-primary btn-sm" id="scan-photo-btn">
+                        Detect ingredients
+                      </button>
+                      <button type="button" class="btn btn-ghost btn-sm" id="remove-photo-btn">
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detected Items Review Area -->
+              <div class="detected-panel hidden" id="detected-panel" aria-live="polite">
+                <div class="detected-head">
+                  <span class="detected-title" id="detected-summary">Detected items</span>
+                  <div class="detected-actions">
+                    <button type="button" class="btn btn-text btn-sm" id="confirm-all-detected-btn">
+                      Add all
+                    </button>
+                    <button type="button" class="btn btn-text btn-sm" id="dismiss-detected-btn">
+                      Dismiss
+                    </button>
+                  </div>
+                </div>
+                <div class="detected-list" id="detected-list"></div>
+                <p class="detected-note" id="detected-note"></p>
+              </div>
+
+              <!-- Upload / Detection Error Banner -->
+              <div class="inline-error hidden" id="upload-error" role="alert">
+                <p class="inline-error-text" id="upload-error-text"></p>
+                <p class="hint-text hidden" id="upload-error-code"></p>
+                <div class="inline-error-actions">
+                  <button type="button" class="btn btn-text btn-sm" id="upload-error-dismiss">
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Manual Ingredient Input Card -->
+            <div class="surface-card ingredient-card">
+              <div class="card-head-row">
+                <h3 class="card-title">Ingredients on hand</h3>
+                <span class="count-label" id="ingredient-count">0 items</span>
+              </div>
+
+              <div class="combobox-wrap">
+                <div class="input-row">
+                  <input
+                    type="text"
+                    id="ingredient-input"
+                    class="text-input"
+                    placeholder="Type an ingredient (e.g., tomatoes, paneer, lentils)..."
+                    autocomplete="off"
+                    maxlength="60"
+                    aria-label="Add an ingredient"
+                    aria-expanded="false"
+                    aria-controls="autocomplete-list"
+                    role="combobox"
+                  />
+                  <button type="button" class="btn btn-secondary" id="add-ingredient-btn">
+                    Add
+                  </button>
+                </div>
+                <ul
+                  id="autocomplete-list"
+                  class="autocomplete-list hidden"
+                  role="listbox"
+                  aria-label="Suggested ingredients"
+                ></ul>
+              </div>
+
+              <div class="quick-add-block">
+                <p class="mini-label">Quick add</p>
+                <div class="chip-row" id="quick-add-chips"></div>
+              </div>
+
+              <div class="active-ingredients-block">
+                <div class="active-head-row">
+                  <p class="mini-label">Your list</p>
+                  <p class="hint-text">Tap an item to flag it as use soon</p>
+                </div>
+                <div class="active-chips" id="active-ingredients-list" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Preferences & Pantry Memory -->
+          <aside class="studio-side">
+            <div class="surface-card prefs-card">
+              <h3 class="card-title">Cooking preferences</h3>
+
+              <div class="pref-group">
+                <p class="mini-label">Dietary</p>
+                <div class="toggle-group" id="dietary-group" role="group" aria-label="Dietary filters"></div>
+              </div>
+
+              <div class="pref-group">
+                <p class="mini-label">Max total time</p>
+                <div class="segmented" id="time-group" role="group" aria-label="Maximum prep and cook time"></div>
+              </div>
+
+              <div class="pref-group">
+                <p class="mini-label">Cooking style</p>
+                <div class="segmented" id="skill-group" role="group" aria-label="Cooking skill level"></div>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <p class="mini-label" id="servings-label">Servings</p>
+                  <p class="hint-text">Quantities scale to match</p>
+                </div>
+                <div class="stepper" aria-labelledby="servings-label">
+                  <button type="button" class="stepper-btn" id="servings-dec" aria-label="Decrease servings">−</button>
+                  <span class="stepper-val" id="servings-val">2</span>
+                  <button type="button" class="stepper-btn" id="servings-inc" aria-label="Increase servings">+</button>
+                </div>
+              </div>
+
+              <div class="pref-row pref-row-border">
+                <div>
+                  <label class="switch-label" for="expiring-toggle">Use expiring items first</label>
+                  <p class="hint-text">Prioritize flagged produce and leftovers</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="expiring-toggle" checked />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pantry Memory (localStorage) -->
+            <div class="surface-card staples-card" id="staples-panel">
+              <div class="card-head-row">
+                <h3 class="card-title">Pantry memory</h3>
+                <button type="button" class="btn btn-text btn-sm" id="clear-staples-btn">
+                  Clear all
+                </button>
+              </div>
+              <p class="hint-text staples-intro">
+                Saved locally in your browser so you never re-type everyday basics.
+              </p>
+              <div class="chip-row" id="staples-list"></div>
+              <div class="input-row staples-input-row">
+                <input
+                  type="text"
+                  id="staple-input"
+                  class="text-input text-input-sm"
+                  placeholder="Save a staple (e.g., cumin)"
+                  maxlength="40"
+                  aria-label="Add pantry staple"
+                />
+                <button type="button" class="btn btn-ghost btn-sm" id="add-staple-btn">Save</button>
+              </div>
+            </div>
+
+            <!-- Desktop Generate CTA -->
+            <div class="generate-bar-desktop">
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="generate-btn">
+                Generate Recipes
+              </button>
+              <p class="generate-hint" id="generate-hint">
+                Add ingredients above to get started.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Recipe Results Section -->
+      <section class="recipes-section container" id="recipes-section" aria-labelledby="recipes-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="recipes-heading" class="section-title">Recipes for right now</h2>
+            <p class="section-subtitle" id="recipes-subtitle">
+              Balanced ideas crafted around your ingredients and pantry staples.
+            </p>
+          </div>
+          <div class="results-head-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="copy-all-shopping-btn" disabled>
+              Copy shopping list
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="regenerate-btn" disabled>
+              New variations
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters & Sort Toolbar -->
+        <div class="toolbar hidden" id="recipes-toolbar">
+          <div class="segmented" id="result-filter-group" role="group" aria-label="Filter recipes"></div>
+          <div class="sort-wrap">
+            <label for="sort-select" class="hint-text">Sort</label>
+            <select id="sort-select" class="select-input">
+              <option value="match">Best match</option>
+              <option value="time">Fastest first</option>
+              <option value="missing">Fewest missing</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- State: Error -->
+        <div class="state-card error-card hidden" id="recipes-error" role="alert">
+          <h3 class="state-title" id="recipes-error-title">Couldn’t whip up recipes</h3>
+          <p class="state-body" id="recipes-error-text"></p>
+          <p class="hint-text hidden" id="recipes-error-code"></p>
+          <div class="inline-error-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="retry-generate-btn">
+              Try again
+            </button>
+            <button type="button" class="btn btn-text btn-sm" id="recipes-error-dismiss">
+              Dismiss
+            </button>
+          </div>
+        </div>
+
+        <!-- State: Loading Skeletons -->
+        <div class="recipe-grid hidden" id="recipes-loading" aria-live="polite" aria-busy="true"></div>
+
+        <!-- State: Empty / Initial Inspiration -->
+        <div class="empty-showcase" id="recipes-empty">
+          <div class="empty-copy">
+            <h3 class="empty-title">Your personalized menu will appear here</h3>
+            <p class="empty-body">
+              Add your ingredients or upload a kitchen photo above, then generate real recipes with
+              match scores, cook times, nutrition, substitutions, and an interactive Cook Mode.
+            </p>
+          </div>
+          <div class="inspiration-strip" aria-hidden="true">
+            <figure class="insp-tile">
+              <img src="/static/assets/recipe-bowl.jpg" alt="" referrerpolicy="no-referrer" />
+              <figcaption>Grain Bowls</figcaption>
+            </figure>
+            <figure class="insp-tile">
+              <img src="/static/assets/recipe-skillet.jpg" alt="" referrerpolicy="no-referrer" />
+              <figcaption>Quick Skillets</figcaption>
+            </figure>
+            <figure class="insp-tile">
+              <img src="/static/assets/recipe-curry.jpg" alt="" referrerpolicy="no-referrer" />
+              <figcaption>Warm Curries</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Recipe Cards Grid -->
+        <div class="recipe-grid hidden" id="recipes-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Saved / Bookmarked Recipes -->
+      <section class="saved-section container" id="saved-section" aria-labelledby="saved-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="saved-heading" class="section-title">Saved recipes</h2>
+            <p class="section-subtitle">Bookmarked favorites stored locally on this device.</p>
+          </div>
+          <button type="button" class="btn btn-text" id="clear-saved-btn">Clear saved</button>
+        </div>
+
+        <div class="saved-empty" id="saved-empty">
+          <p class="hint-text">No bookmarked recipes yet. Tap Save on any recipe card to keep it here.</p>
+        </div>
+        <div class="recipe-grid hidden" id="saved-grid"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer container">
+      <div class="footer-inner">
+        <p class="footer-brand">KULCOOK</p>
+        <p class="footer-note">
+          Photos are inspected strictly in memory. Pantry staples and bookmarks stay in your browser.
+        </p>
+        <p class="footer-links">
+          <a href="#pantry-studio">Pantry</a>
+          <span aria-hidden="true">·</span>
+          <a href="#recipes-section">Recipes</a>
+          <span aria-hidden="true">·</span>
+          <a href="#saved-section">Saved</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Compact Sticky Mobile Action Bar (<= 15% viewport height) -->
+    <div class="mobile-action-bar" id="mobile-action-bar">
+      <button
+        type="button"
+        class="btn btn-ghost mobile-snap-btn"
+        id="mobile-photo-btn"
+        aria-label="Add ingredient photo"
+      ></button>
+      <button type="button" class="btn btn-primary mobile-go-btn" id="mobile-generate-btn">
+        Find Recipes
+      </button>
+    </div>
+
+    <!-- Interactive Cook Mode Modal / Sheet -->
+    <dialog class="cook-dialog" id="cook-dialog" aria-labelledby="cook-title">
+      <div class="cook-shell">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <header class="cook-header">
+          <div class="cook-title-block">
+            <p class="cook-meta" id="cook-meta"></p>
+            <h2 class="cook-title" id="cook-title"></h2>
+          </div>
+          <div class="cook-header-actions">
+            <button type="button" class="icon-btn" id="cook-bookmark-btn" aria-label="Save recipe"></button>
+            <button type="button" class="icon-btn" id="cook-close-btn" aria-label="Close Cook Mode"></button>
+          </div>
+        </header>
+
+        <div class="cook-body">
+          <!-- Left: Ingredients + Scaler + Nutrition + Substitutions -->
+          <div class="cook-col cook-ingredients-col">
+            <div class="cook-subhead">
+              <h3>Ingredients</h3>
+              <div class="stepper stepper-sm">
+                <button type="button" class="stepper-btn" id="cook-servings-dec" aria-label="Decrease servings">−</button>
+                <span class="stepper-val" id="cook-servings-val">2</span>
+                <button type="button" class="stepper-btn" id="cook-servings-inc" aria-label="Increase servings">+</button>
+              </div>
+            </div>
+            <ul class="check-list" id="cook-ingredients-list"></ul>
+
+            <button type="button" class="btn btn-secondary btn-sm btn-block" id="cook-copy-missing-btn">
+              Copy missing items
+            </button>
+
+            <div class="cook-extra" id="cook-nutrition-box">
+              <h4>Nutrition per serving</h4>
+              <dl class="nutrition-grid" id="cook-nutrition-grid"></dl>
+            </div>
+
+            <div class="cook-extra" id="cook-subs-box">
+              <h4>Smart substitutions</h4>
+              <ul class="simple-list" id="cook-subs-list"></ul>
+            </div>
+          </div>
+
+          <!-- Right: Step-by-Step Instructions + Built-in Timer -->
+          <div class="cook-col cook-steps-col">
+            <div class="cook-progress-block">
+              <div class="cook-subhead">
+                <h3>Instructions</h3>
+                <span class="progress-text" id="cook-progress-text">0 of 0 done</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="cook-progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Built-in Kitchen Timer -->
+            <div class="timer-bar hidden" id="timer-bar">
+              <div class="timer-readout">
+                <span class="timer-label" id="timer-label">Step timer</span>
+                <span class="timer-time" id="timer-time">00:00</span>
+              </div>
+              <div class="timer-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="timer-toggle-btn">Start</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="timer-reset-btn">Reset</button>
+              </div>
+            </div>
+
+            <ol class="steps-list" id="cook-steps-list"></ol>
+
+            <div class="cook-tip" id="cook-tip-box">
+              <strong>Chef’s note:</strong> <span id="cook-tip-text"></span>
+            </div>
+
+            <div class="cook-step-nav">
+              <button type="button" class="btn btn-ghost btn-sm" id="cook-prev-step-btn">Previous step</button>
+              <button type="button" class="btn btn-primary btn-sm" id="cook-next-step-btn">Mark done &amp; next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Toast Region -->
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

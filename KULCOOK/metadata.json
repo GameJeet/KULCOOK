@@ -1,0 +1,6 @@
+{
+  "name": "PantrySnap",
+  "description": "Upload a photo of your ingredients or type what you have at home to detect items and generate vibrant, practical recipes with an interactive Cook Mode.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
